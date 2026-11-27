@@ -1,0 +1,1 @@
+<h1>Esta es la vista desde inicio.usuario.php</h1>
