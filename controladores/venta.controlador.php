@@ -1,5 +1,6 @@
 <?php
 require_once "modelos/venta.php";
+require_once "modelos/Producto.php";
 
 class VentaControlador
 {
@@ -21,6 +22,8 @@ class VentaControlador
 
     public function Formulario()
     {
+        $productos = new Producto();
+        $productos = $productos->TraerProductosVenta();
         require "vistas/plantilla/encabezado.php";
         require "vistas/ventas/formulario.php";
         require "vistas/plantilla/pie.php";
