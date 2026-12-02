@@ -40,12 +40,13 @@
               </div>
           </div>
           <script>
-              let productos = <?= json_encode($productos) ?>;
+              let productos = <?= json_encode($productos ?? []) ?>;
               console.log(productos)
 
               let productosFiltrados = productos
               let buscar = document.getElementById("buscar")
               let divProductos = document.getElementById("productos")
+              pintarProductos(productos)
 
               buscar.addEventListener("keyup", function() {
                   console.log(this.value)
@@ -57,20 +58,24 @@
                       })
                       console.log(productosFiltrados)
                       pintarProductos(productosFiltrados)
+                  } else {
+                      pintarProductos(productos)
                   }
               })
 
               function pintarProductos(losProductos) {
-                  divProductos.innerHTML = `<thead>
-                                                <tr>
-                                                    <td>ID</td>
-                                                    <td>Nombre</td>
-                                                    <td>Marca</td>
-                                                    <td>Precio</td>
-                                                    <td>Cantidad</td>
-                                                </tr>
-                                            </thead>
-                                        <tbody>`
+                  divProductos.innerHTML = `<tbody>
+                                                <thead>
+                                                    <tr>
+                                                        <td>ID</td>
+                                                        <td>Nombre</td>
+                                                        <td>Marca</td>
+                                                        <td>Precio</td>
+                                                        <td>Cantidad</td>
+                                                        <td></td>
+                                                    </tr>
+                                                </thead>
+                                            </tbody>`
                   losProductos.map(producto => {
                       divProductos.innerHTML += `
                 <tbody>
@@ -80,8 +85,13 @@
                         <td>${producto.marca}</td>
                         <td>${producto.precio}</td>
                         <td>${producto.cantidad}</td>
+                        <td> <button class="btn btn-success" id="agregar${producto.id}"> + </button> </td>
                     </tr>
                 </tbody>`
+                      let botonAgregar = document.getElementById("agregar" + producto.id)
+                      botonAgregar.addEventListener("click", function() {
+                          alert("producto " + producto.nombre)
+                      })
                   })
               }
           </script>
