@@ -50,6 +50,7 @@
                     <tbody id="cuerpo-carrito"></tbody>
                 </table>
                 <div class="d-flex justify-content-between align-items-center mt-2">
+                    <button class="btn btn-outline-success btn-sm" id="registrarVenta">Registrar Venta</button>
                     <button type="button" id="btn-vaciar-carrito" class="btn btn-outline-danger btn-sm">
                         Vaciar carrito
                     </button>
@@ -206,6 +207,33 @@
 
         // Pintar carrito al cargar la vista
         pintarCarrito();
+
+        let btnRegistrarVenta = document.getElementById("registrarVenta");
+        btnRegistrarVenta.addEventListener("click", function() {
+            if (carrito.length === 0) {
+                return alert("carrito vacio")
+            }
+
+            registrar()
+        })
+
+        async function registrar() {
+            try {
+                const result = await fetch('?c=venta&a=registrarVenta', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        productos: carrito.map(p => ({
+                            id: p.id,
+                            cantidad: p.cantidad
+                        }))
+                    })
+                })
+                const data = await result.json();
+            } catch (error) {
+                alert(error.message)
+            }
+        }
     </script>
-</main>
-<!--end::App Main-->
