@@ -44,9 +44,6 @@
                               <td>
                                   <a href="" class="btn btn-primary">Editar</a>
                               </td>
-                              <td>
-                                  <a class="btn btn-danger" href="">Eliminar</a>
-                              </td>
                           </tr>
                       <?php endforeach; ?>
                   </tbody>

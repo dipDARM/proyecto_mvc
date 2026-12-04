@@ -232,6 +232,11 @@
                     })
                 })
                 const data = await result.json();
+                if (!data.ok) throw new Error("data.mensaje");
+
+                carrito.length = 0;
+                alert("venta registrada con ID: " + data.idVenta)
+
             } catch (error) {
                 alert(error.message)
             }
